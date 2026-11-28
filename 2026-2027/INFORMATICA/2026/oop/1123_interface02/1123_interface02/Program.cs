@@ -20,7 +20,7 @@ namespace _1123_interface02
             lstForme.Add(t);
 
             foreach (var item in lstForme)
-                Console.WriteLine($"Il perimetro e l'area del {item.GetType().Name} sono {item.CalcolaPerimetro()} e {item.CalcolaArea()}");
+                Console.WriteLine($"Il perimetro e l'area del {item.GetType().Name} sono {item.CalcolaPerimetro():f2} e {item.CalcolaArea():f2}");
         }
     }
 }

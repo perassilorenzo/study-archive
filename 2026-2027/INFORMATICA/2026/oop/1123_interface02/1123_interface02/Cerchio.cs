@@ -24,18 +24,19 @@ namespace _1123_interface02
             Raggio = raggio;
         }
 
-        public double CalcoloArea()
+        public void Disegna()
+        {
+            Console.WriteLine($"Cerchio di raggio {Raggio}");
+        }
+
+        public double CalcolaArea()
         {
             return Raggio * Raggio * Math.PI;
         }
 
-        public double CalcoloPerimetro()
+        public double CalcolaPerimetro()
         {
             return Raggio * Math.PI * 2;
-        }
-        public void Disegna()
-        {
-            Console.WriteLine($"Cerchio di raggio {Raggio}");
         }
     }
 }

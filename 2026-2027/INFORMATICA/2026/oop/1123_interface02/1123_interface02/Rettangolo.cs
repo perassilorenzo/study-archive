@@ -19,6 +19,7 @@ namespace _1123_interface02
                 else
                     b = value;
             }
+        }
         public double H
         {
             get => h;

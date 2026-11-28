@@ -1,0 +1,48 @@
+Date syntax:
+    "2026-10-06T 00:00"
+
+Session storage:
+    sessionStorage.setItem("key", "value")
+    sessionStorage.getItem("key") --> value
+
+Local storage:
+    localStorage.setItem("key", "value")
+    localStorage.getItem("key") --> value
+
+jquery:
+    $(document).ready(()=>{
+
+    })
+
+    const div = $(<div></div>)
+
+    $(body).childer(<body's children>).append(<the element to append at the body's children>, <other elements>)
+
+    button.on("click", function(){
+
+    })
+
+    item.remove()
+
+    button.disabled = true
+
+    item.find(<a child in item>)
+
+    dialog.open = true
+
+    item.style.display = "flex"
+
+    item.text("hello world")
+
+for:
+    for(let i = 0; i < length; i++) --> for the index
+    
+    for(let key in obj) --> returns key in a object
+    for(let i in array) --> returns the index of the array
+
+    for(let item in array) --> returns the value of the array
+
+
+General:
+    array.splice(startIndex, nElementsRemove)
+    array.includes(item) --> returns a bool

@@ -50,6 +50,7 @@
             this.btnExcel.TabIndex = 1;
             this.btnExcel.Text = "Crea Excel";
             this.btnExcel.UseVisualStyleBackColor = true;
+            this.btnExcel.Click += new System.EventHandler(this.btnExcel_Click);
             // 
             // btnLeggiExcel
             // 

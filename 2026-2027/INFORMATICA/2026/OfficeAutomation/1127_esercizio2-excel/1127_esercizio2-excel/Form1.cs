@@ -16,5 +16,10 @@ namespace _1127_esercizio2_excel
         {
             InitializeComponent();
         }
+
+        private void btnExcel_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

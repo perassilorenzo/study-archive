@@ -24,6 +24,7 @@ namespace _1125_inteface_03
         public bool VerificaDisponibilità()
         {
             Console.WriteLine($"Verifica connessione a {serverSMTP}");
+            //
         }
     }
 }

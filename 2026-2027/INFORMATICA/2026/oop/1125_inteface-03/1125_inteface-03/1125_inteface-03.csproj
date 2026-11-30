@@ -43,8 +43,11 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="GestioneNotifiche.cs" />
     <Compile Include="INotifica.cs" />
     <Compile Include="NotificaEmail.cs" />
+    <Compile Include="NotificaPush.cs" />
+    <Compile Include="NotificaSMS.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

@@ -18,12 +18,12 @@ namespace _1125_inteface_03
         }
         public void InviaNotifica(string messaggio, string destinatario)
         {
-            throw new NotImplementedException();
+            Console.WriteLine("***** INVIO MESSAGGIO *****");
         }
 
         public bool VerificaDisponibilità()
         {
-            throw new NotImplementedException();
+            Console.WriteLine($"Verifica connessione a {serverSMTP}");
         }
     }
 }

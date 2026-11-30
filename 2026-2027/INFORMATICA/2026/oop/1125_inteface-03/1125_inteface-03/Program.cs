@@ -10,6 +10,11 @@ namespace _1125_inteface_03
     {
         static void Main(string[] args)
         {
+            Console.WriteLine($"***************************" +
+                              $"***** SISTEMA DI NOTIFICHE *****" +
+                              $"***************************");
+
+            INotifica email = new NotificaEmail();
         }
     }
 }

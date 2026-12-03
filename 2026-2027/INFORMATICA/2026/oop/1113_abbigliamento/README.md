@@ -99,7 +99,7 @@ I percorsi usati dal programma sono **relativi**, per esempio:
 ```csharp
 Leggi("Maglie.txt");
 Scrivi("Maglie.txt", righe);
-EsportaXml("Maglie.xml", "Maglie", "Maglia", lista);
+EsportaXml("Maglie.xml", maglie);
 ```
 
 Quindi i file vengono creati nella **cartella di lavoro** del programma. Avviando da Visual Studio, la cartella è:
@@ -143,7 +143,7 @@ Quindi i file vengono creati nella **cartella di lavoro** del programma. Avviand
 
 | File | Contenuto |
 |---|---|
-| `Indumenti.cs` | proprietà comuni e metodi `ToRiga` / `ScriviXml` di base |
+| `Indumenti.cs` | proprietà comuni e metodo `ToRiga` di base |
 | `Maglie.cs` | proprietà specifiche delle maglie e metodi sovrascritti |
 | `Pantaloni.cs` | proprietà specifiche dei pantaloni |
 | `Scarpe.cs` | proprietà specifiche delle scarpe |
@@ -169,7 +169,6 @@ Quindi i file vengono creati nella **cartella di lavoro** del programma. Avviand
         │ Genere       : string             │
         │                                   │
         │ ToRiga()     : virtual string     │
-        │ ScriviXml()  : virtual void       │
         └───────────────────────────────────┘
                           ▲
         ┌──────────┬──────┴──────┬──────────┬──────────┐
@@ -283,20 +282,16 @@ Guess;79,90;Marrone;Pelle;Donna;Tracolla;Media;Estivo
 
 ### 6.2 File XML
 
-L'esportazione crea un file con:
-
-- un elemento radice (il tipo al plurale);
-- un elemento per ogni oggetto (il tipo al singolare);
-- un elemento per ogni campo.
+L'esportazione usa `XmlSerializer` e serializza direttamente la lista tipizzata (`List<Maglie>`, `List<Pantaloni>`, ...). I nomi dei tag sono generati automaticamente dal nome della classe e delle proprietà.
 
 Esempio di `Maglie.xml`:
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
-<Maglie>
-  <Maglia>
+<ArrayOfMaglie xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Maglie>
     <Marca>Nike</Marca>
-    <Prezzo>29,99</Prezzo>
+    <Prezzo>29.99</Prezzo>
     <Colore>Nero</Colore>
     <Materiale>Cotone</Materiale>
     <Genere>Uomo</Genere>
@@ -304,19 +299,21 @@ Esempio di `Maglie.xml`:
     <Taglia>M</Taglia>
     <Manica>Lunga</Manica>
     <Apertura>Zip</Apertura>
-  </Maglia>
-</Maglie>
+  </Maglie>
+</ArrayOfMaglie>
 ```
+
+> `XmlSerializer` usa la cultura invariante: il prezzo ha sempre il punto come separatore decimale (`29.99`), indipendentemente dalle impostazioni di Windows.
 
 ### 6.3 Corrispondenza file
 
 | Classe | File di testo | File XML | Radice XML | Elemento XML |
 |---|---|---|---|---|
-| `Maglie` | `Maglie.txt` | `Maglie.xml` | `Maglie` | `Maglia` |
-| `Pantaloni` | `Pantaloni.txt` | `Pantaloni.xml` | `Pantaloni` | `Pantalone` |
-| `Scarpe` | `Scarpe.txt` | `Scarpe.xml` | `Scarpe` | `Scarpa` |
-| `Giacche` | `Giacche.txt` | `Giacche.xml` | `Giacche` | `Giacca` |
-| `Borse` | `Borse.txt` | `Borse.xml` | `Borse` | `Borsa` |
+| `Maglie` | `Maglie.txt` | `Maglie.xml` | `ArrayOfMaglie` | `Maglie` |
+| `Pantaloni` | `Pantaloni.txt` | `Pantaloni.xml` | `ArrayOfPantaloni` | `Pantaloni` |
+| `Scarpe` | `Scarpe.txt` | `Scarpe.xml` | `ArrayOfScarpe` | `Scarpe` |
+| `Giacche` | `Giacche.txt` | `Giacche.xml` | `ArrayOfGiacche` | `Giacche` |
+| `Borse` | `Borse.txt` | `Borse.xml` | `ArrayOfBorse` | `Borse` |
 
 ### 6.4 Valori delle tendine
 
@@ -430,9 +427,8 @@ Click su "Elimina"
 ```
 Click su "Esporta"
    │
-   ├── crea List<Indumenti>
-   ├── copia gli oggetti della lista specifica
-   ├── EsportaXml("Tipo.xml", "Tipi", "Tipo", lista)
+   ├── EsportaXml("Tipo.xml", lista)
+   ├── XmlSerializer serializza la lista tipizzata
    └── MessageBox
 ```
 
@@ -499,25 +495,7 @@ public override string ToRiga()
 
 Quindi la stringa finale contiene **prima i campi comuni, poi quelli specifici**. Questo spiega perché `DaRiga` legge i campi in quell'ordine.
 
-Lo stesso schema vale per `ScriviXml`:
-
-```csharp
-public virtual void ScriviXml(XmlWriter w)
-{
-    w.WriteElementString("Marca", Marca);
-    w.WriteElementString("Prezzo", Prezzo.ToString());
-    ...
-}
-```
-
-```csharp
-public override void ScriviXml(XmlWriter w)
-{
-    base.ScriviXml(w);
-    w.WriteElementString("Tipo", Tipo);
-    ...
-}
-```
+Lo stesso schema `virtual` / `override` si usa solo per `ToRiga`: l'XML non ha bisogno di metodi per classe, perché `XmlSerializer` legge direttamente le proprietà pubbliche degli oggetti.
 
 ### 8.3 Proprietà invece di Get/Set
 
@@ -688,52 +666,41 @@ Sono `static` perché **non usano i dati di una singola finestra**: ricevono tut
 ```csharp
 private static List<string> Leggi(string nomeFile)
 private static void Scrivi(string nomeFile, List<string> righe)
-private static void EsportaXml(string nomeFile, string radice,
-                               string elemento, List<Indumenti> lista)
+private static void EsportaXml<T>(string nomeFile, List<T> lista)
 ```
 
-### 8.8 XML con `XmlWriter`
+### 8.8 XML con `XmlSerializer`
 
 ```csharp
-private static void EsportaXml(string nomeFile, string radice,
-                               string elemento, List<Indumenti> lista)
+private static void EsportaXml<T>(string nomeFile, List<T> lista)
 {
-    XmlWriterSettings impostazioni = new XmlWriterSettings();
-    impostazioni.Indent = true;
+    XmlSerializer xmlSer = new XmlSerializer(lista.GetType());
 
-    using (XmlWriter w = XmlWriter.Create(nomeFile, impostazioni))
+    using (StreamWriter sw = new StreamWriter(nomeFile))
     {
-        w.WriteStartDocument();
-        w.WriteStartElement(radice);
-
-        foreach (Indumenti i in lista)
-        {
-            w.WriteStartElement(elemento);
-            i.ScriviXml(w);
-            w.WriteEndElement();
-        }
-
-        w.WriteEndElement();
-        w.WriteEndDocument();
+        xmlSer.Serialize(sw, lista);
     }
 }
 ```
 
-Le istruzioni si aprono e si chiudono a coppie:
+`XmlSerializer` crea i tag partendo dai nomi della classe e delle proprietà:
 
-| Apertura | Chiusura |
+| Parte | Esempio |
 |---|---|
-| `WriteStartDocument()` | `WriteEndDocument()` |
-| `WriteStartElement("Maglie")` | `WriteEndElement()` |
-| `WriteStartElement("Maglia")` | `WriteEndElement()` |
+| classe della lista | `List<Maglie>` → `<ArrayOfMaglie>` |
+| singolo oggetto | `<Maglie>` |
+| proprietà | `<Marca>`, `<Prezzo>`, ... |
 
-`Indent = true` rende il file leggibile, con l'indentazione.
+Il metodo è **generico** (`<T>`): riceve una `List<T>` e usa `lista.GetType()` per comunicare al serializzatore il tipo esatto. Per questo le chiamate passano direttamente le liste tipizzate:
 
-Il ciclo scorre una lista di `Indumenti`. Anche se gli oggetti sono `Maglie`, `Pantaloni`, ecc., il tipo dichiarato è la classe base. Grazie a `virtual`/`override`, la chiamata `i.ScriviXml(w)` esegue **il metodo della classe giusta** per ogni oggetto.
+```csharp
+EsportaXml("Maglie.xml", maglie);
+EsportaXml("Pantaloni.xml", pantaloni);
+```
 
-Questo si chiama **polimorfismo**: la stessa istruzione produce comportamenti diversi in base all'oggetto reale.
+Il `using` chiude lo `StreamWriter` appena la serializzazione è finita.
 
-Un dettaglio: `List<Indumenti>` può contenere oggetti di classi derivate, perché ogni `Maglie` **è un** `Indumenti`.
+> `XmlSerializer` non richiede `virtual` / `override`: legge le proprietà pubbliche di ogni oggetto. Rispetto alla scrittura manuale con `XmlWriter`, il codice è più corto ma il formato dei tag non è personalizzabile senza attributi come `[XmlRoot]` e `[XmlElement]`.
 
 ### 8.9 DataGridView e liste
 
@@ -945,10 +912,10 @@ Il progetto è didattico e usa solo gli strumenti affrontati a lezione:
 
 - `List<T>` per i dati in memoria;
 - `StreamReader` / `StreamWriter` per i file di testo;
-- `XmlWriter` per l'XML;
+- `XmlSerializer` per l'XML;
 - `DataGridView` per la visualizzazione.
 
-Non ci sono database, Entity Framework, serializzatori automatici, `DataSource` o query LINQ. L'identificazione dell'elemento avviene tramite la **posizione nella lista**, non tramite un ID.
+Non ci sono database, Entity Framework, `DataSource` o query LINQ. L'identificazione dell'elemento avviene tramite la **posizione nella lista**, non tramite un ID.
 
 ---
 
@@ -962,7 +929,7 @@ Queste non sono funzionalità mancanti "per errore": sono conseguenze delle scel
 | Nessun ID univoco | l'elemento è identificato dalla posizione nella lista | aggiungere una proprietà `Id` |
 | `Carica...` senza `try/catch` | un file corrotto o un numero non valido blocca il programma all'avvio | rimettere il `try/catch` e mostrare un messaggio |
 | Separatore `;` | un `;` dentro un campo di testo spezza la riga in più parti | evitare il carattere nei dati o usare un formato con escape |
-| Cultura locale | il prezzo usa la virgola in italiano e il punto in altre lingue | usare `CultureInfo.InvariantCulture` |
+| Cultura locale (file di testo) | il prezzo usa la virgola in italiano e il punto in altre lingue | usare `CultureInfo.InvariantCulture` |
 | File nella cartella di lavoro | i dati finiscono in `bin/Debug` e possono essere persi con una pulizia della build | usare un percorso fisso, per esempio accanto all'eseguibile |
 | Marca con soli spazi | `"   "` non è uguale a `""`, quindi viene accettata | usare `Trim()` prima del controllo |
 | Nessun controllo duplicati | lo stesso indumento può essere inserito più volte | confrontare i campi prima di `Add` |
@@ -1041,7 +1008,7 @@ Idee compatibili con il livello del progetto:
 | **Proprietà** | Modo compatto per leggere e scrivere un campo (`Marca`, `Prezzo`, ...). |
 | **Lista** | Collezione ordinata di elementi (`List<Maglie>`). |
 | **Indice** | Posizione di un elemento in una lista o in una griglia, a partire da 0. |
-| **Serializzazione** | Trasformazione di un oggetto in testo (`ToRiga`, `ScriviXml`). |
+| **Serializzazione** | Trasformazione di un oggetto in testo (`ToRiga`, `XmlSerializer`). |
 | **Parsing** | Lettura e conversione di testo in dati (`DaRiga`, `Convert.ToDouble`). |
 | **CRUD** | Create, Read, Update, Delete: inserimento, lettura, modifica, eliminazione. |
 | **XML** | Formato di testo strutturato con elementi annidati. |
@@ -1067,12 +1034,12 @@ Idee compatibili con il livello del progetto:
 
 ## Nota finale
 
-Il progetto è volutamente semplice: non usa database, framework esterni, LINQ, `DataSource`, serializzatori automatici o altri strumenti non affrontati a lezione.
+Il progetto è volutamente semplice: non usa database, framework esterni, LINQ, `DataSource` o altri strumenti non affrontati a lezione.
 
 L'obiettivo è mostrare in modo chiaro:
 
 - l'ereditarietà tra `Indumenti` e le cinque classi derivate;
-- il polimorfismo di `ToRiga` e `ScriviXml`;
+- il polimorfismo di `ToRiga`;
 - l'uso dei metodi statici per creare oggetti da testo;
 - la lettura e la scrittura di file;
 - la costruzione di un'interfaccia WinForms con griglia, campi e menu.

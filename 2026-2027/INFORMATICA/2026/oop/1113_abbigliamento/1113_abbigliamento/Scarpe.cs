@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Xml;
 
 namespace _1113_abbigliamento
 {
@@ -25,15 +24,6 @@ namespace _1113_abbigliamento
         public override string ToRiga()
         {
             return $"{base.ToRiga()};{Tipologia};{Numero};{Apertura};{Suola}";
-        }
-
-        public override void ScriviXml(XmlWriter w)
-        {
-            base.ScriviXml(w);
-            w.WriteElementString("Tipologia", Tipologia);
-            w.WriteElementString("Numero", Numero.ToString());
-            w.WriteElementString("Apertura", Apertura);
-            w.WriteElementString("Suola", Suola);
         }
 
         public static Scarpe DaRiga(string riga)

@@ -8,7 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Xml;
+using System.Xml.Serialization;
 
 namespace _1113_abbigliamento
 {
@@ -285,12 +285,7 @@ namespace _1113_abbigliamento
 
         private void EsportaMaglie()
         {
-            List<Indumenti> lista = new List<Indumenti>();
-
-            foreach (Maglie m in maglie)
-                lista.Add(m);
-
-            EsportaXml("Maglie.xml", "Maglie", "Maglia", lista);
+            EsportaXml("Maglie.xml", maglie);
             MessageBox.Show("Esportato il file Maglie.xml");
         }
 
@@ -492,12 +487,7 @@ namespace _1113_abbigliamento
 
         private void EsportaPantaloni()
         {
-            List<Indumenti> lista = new List<Indumenti>();
-
-            foreach (Pantaloni m in pantaloni)
-                lista.Add(m);
-
-            EsportaXml("Pantaloni.xml", "Pantaloni", "Pantalone", lista);
+            EsportaXml("Pantaloni.xml", pantaloni);
             MessageBox.Show("Esportato il file Pantaloni.xml");
         }
 
@@ -699,12 +689,7 @@ namespace _1113_abbigliamento
 
         private void EsportaScarpe()
         {
-            List<Indumenti> lista = new List<Indumenti>();
-
-            foreach (Scarpe m in scarpe)
-                lista.Add(m);
-
-            EsportaXml("Scarpe.xml", "Scarpe", "Scarpa", lista);
+            EsportaXml("Scarpe.xml", scarpe);
             MessageBox.Show("Esportato il file Scarpe.xml");
         }
 
@@ -904,12 +889,7 @@ namespace _1113_abbigliamento
 
         private void EsportaGiacche()
         {
-            List<Indumenti> lista = new List<Indumenti>();
-
-            foreach (Giacche m in giacche)
-                lista.Add(m);
-
-            EsportaXml("Giacche.xml", "Giacche", "Giacca", lista);
+            EsportaXml("Giacche.xml", giacche);
             MessageBox.Show("Esportato il file Giacche.xml");
         }
 
@@ -1109,12 +1089,7 @@ namespace _1113_abbigliamento
 
         private void EsportaBorse()
         {
-            List<Indumenti> lista = new List<Indumenti>();
-
-            foreach (Borse m in borse)
-                lista.Add(m);
-
-            EsportaXml("Borse.xml", "Borse", "Borsa", lista);
+            EsportaXml("Borse.xml", borse);
             MessageBox.Show("Esportato il file Borse.xml");
         }
 
@@ -1218,26 +1193,14 @@ namespace _1113_abbigliamento
         }
 
         // esporta la lista di indumenti in un file XML
-        // la scrittura dei campi è affidata al metodo ScriviXml della classe
-        private static void EsportaXml(string nomeFile, string radice, string elemento, List<Indumenti> lista)
+        // XmlSerializer legge le proprietà pubbliche degli oggetti
+        private static void EsportaXml<T>(string nomeFile, List<T> lista)
         {
-            XmlWriterSettings impostazioni = new XmlWriterSettings();
-            impostazioni.Indent = true;
+            XmlSerializer xmlSer = new XmlSerializer(lista.GetType());
 
-            using (XmlWriter w = XmlWriter.Create(nomeFile, impostazioni))
+            using (StreamWriter sw = new StreamWriter(nomeFile))
             {
-                w.WriteStartDocument();
-                w.WriteStartElement(radice);
-
-                foreach (Indumenti i in lista)
-                {
-                    w.WriteStartElement(elemento);
-                    i.ScriviXml(w);
-                    w.WriteEndElement();
-                }
-
-                w.WriteEndElement();
-                w.WriteEndDocument();
+                xmlSer.Serialize(sw, lista);
             }
         }
 

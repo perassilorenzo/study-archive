@@ -12,6 +12,10 @@ namespace _1113_abbigliamento
         public string Taglia { get; set; }
         public string Stagione { get; set; }
 
+        public Giacche()
+        { 
+        }
+
         public Giacche(string marca, double prezzo, string colore, string materiale, string genere, string tipologia, string taglia, string stagione) : base(marca, prezzo, colore, materiale, genere)
         {
             Tipologia = tipologia;

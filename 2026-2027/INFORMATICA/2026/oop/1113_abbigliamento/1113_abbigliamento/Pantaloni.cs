@@ -13,6 +13,9 @@ namespace _1113_abbigliamento
         public string Lunghezza { get; set; }
         public string Vestibilita { get; set; }
 
+        public Pantaloni()
+        { 
+        }
         public Pantaloni(string marca, double prezzo, string colore, string materiale, string genere, string tipo, int taglia, string lunghezza, string vestibilita) : base(marca, prezzo, colore, materiale, genere)
         {
             Tipo = tipo;

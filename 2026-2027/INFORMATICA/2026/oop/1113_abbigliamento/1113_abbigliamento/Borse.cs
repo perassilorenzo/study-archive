@@ -12,6 +12,10 @@ namespace _1113_abbigliamento
         public string Taglia { get; set; }
         public string Stagione { get; set; }
 
+        public Borse()
+        {
+        }
+
         public Borse(string marca, double prezzo, string colore, string materiale, string genere, string tipo, string taglia, string stagione) : base(marca, prezzo, colore, materiale, genere)
         {
             Tipo = tipo;

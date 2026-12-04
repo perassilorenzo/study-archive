@@ -12,6 +12,10 @@ namespace _1113_abbigliamento
         public int Numero { get; set; }
         public string Apertura { get; set; }
         public string Suola { get; set; }
+        
+        public Scarpe()
+        {
+        }
 
         public Scarpe(string marca, double prezzo, string colore, string materiale, string genere, string tipologia, int numero, string apertura, string suola) : base(marca, prezzo, colore, materiale, genere)
         {

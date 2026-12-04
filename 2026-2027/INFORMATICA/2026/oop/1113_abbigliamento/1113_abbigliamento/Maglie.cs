@@ -13,6 +13,10 @@ namespace _1113_abbigliamento
         public string Manica { get; set; }
         public string Apertura { get; set; }
 
+        public Maglie()
+        {
+        }
+
         // : base permette di eseguire prima il costrutture madre passandogli i suoi valori
         // Maglie eredita da Indumenti i suoi valori 
         public Maglie(string marca, double prezzo, string colore, string materiale, string genere, string tipo, string taglia, string manica, string apertura) : base(marca, prezzo, colore, materiale, genere)

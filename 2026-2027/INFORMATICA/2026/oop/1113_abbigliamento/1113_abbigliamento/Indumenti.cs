@@ -14,6 +14,10 @@ namespace _1113_abbigliamento
         public string Materiale { get; set; }
         public string Genere { get; set; }
 
+        public Indumenti()
+        {
+        }
+
         public Indumenti(string marca, double prezzo, string colore, string materiale, string genere)
         {
             Marca = marca;

@@ -1199,10 +1199,7 @@ namespace _1113_abbigliamento
             XmlSerializer xmlSer = new XmlSerializer(lista.GetType());
 
             using (StreamWriter sw = new StreamWriter(nomeFile))
-            {
                 xmlSer.Serialize(sw, lista);
-            }
         }
-
     }
 }

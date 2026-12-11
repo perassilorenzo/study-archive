@@ -3,12 +3,11 @@
 
 #define MAX 100
 
-int caricaVettore(int *pv);
-void visualizzaVettore(int *pv, int lv);
+int loadArray(int *pv);
+void visualizeArray(int *pv, int lv);
 
 int main()
 {
-
     int Vet[MAX];
     int lunVett;
     int *p;
@@ -19,12 +18,12 @@ int main()
 
     // Carico Vettore
     p = Vet;
-    lunVett = caricaVettore(p);
+    lunVett = loadArray(p);
 
     // Visualizza Vettore
     printf("\n\nVettore:\n");
     p = Vet;
-    visualizzaVettore(p, lunVett);
+    visualizeArray(p, lunVett);
 
     printf("\n\n");
 
@@ -35,14 +34,14 @@ int main()
     // Visualizza Vettore Ordinato
     printf("\n\nVettore Ordinato:\n");
     p = Vet;
-    visualizzaVettore(p,lunVett);
+    visualizeArray(p,lunVett);
 
     printf("\n\n");
 
     return 0;
 }
 
-int caricaVettore(int *pv)
+int loadArray(int *pv)
 {
     int lun;
 
@@ -66,10 +65,11 @@ int caricaVettore(int *pv)
     return lun;
 }
 
-void visualizzaVettore(int *pv, int lv)
+void visualizeArray(int *pv, int lv)
 {
 
     for(int I=0; I < lv; I++) {
         printf("\n - elemento %d - valore %d - indirizzo %p", I+1, *pv, pv);
         pv++;
     }
+}

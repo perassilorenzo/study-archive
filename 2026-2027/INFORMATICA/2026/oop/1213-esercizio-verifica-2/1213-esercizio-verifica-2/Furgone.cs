@@ -6,25 +6,25 @@ using System.Threading.Tasks;
 
 namespace _1213_esercizio_verifica_2
 {
-    internal class Furgone : Veicolo()
+    internal class Furgone : Veicolo
     {
         private int capacitaCaricoKg;
         public Furgone(string targa, double tariffaBase, int capacitaCaricoKg) : base(targa, tariffaBase)
         {
-            this.targa = targa;
-            this.tariffaBaseGiornaliera = tariffaBase;
+            this.capacitaCaricoKg = capacitaCaricoKg;
         }
 
         public double CalcoloCostoNoleggio(int giorni)
         {
-            if (VerificaCarico)
-                tariffaBaseGiornaliera += 15;
+            double costo = base.CalcolaCostoNoleggio(giorni);
+            if (capacitaCaricoKg > 1000)
+                costo += 15 * giorni;
+            return costo;
         }
 
         public bool VerificaCarico(int pesoMerce)
         {
-            if (capacitaCaricoKg < 1000)
-                return true;
+            return pesoMerce <= capacitaCaricoKg;
         }
     }
 }

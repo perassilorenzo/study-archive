@@ -23,7 +23,12 @@ namespace _1213_esercizio_verifica_5
 
         public static List<string> EstraiCodiciDaReport(string testoReport)
         {
-            List<string> trackingCodes = 
+            List<string> trackingCodes = Regex.Match(testoReport, @"[A-Z]{2}\-\d{6}-\w{2}");
+        }
+
+        public static string CensuraTelefoni(string noteConsegna)
+        {
+            return Regex.Replace(noteConsegna, "\d{9,10}", "[NUMERO NASCOSTO]");
         }
     }
 }

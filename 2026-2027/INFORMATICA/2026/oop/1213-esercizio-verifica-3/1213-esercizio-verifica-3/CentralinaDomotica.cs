@@ -14,5 +14,8 @@ namespace _1213_esercizio_verifica_3
 
         }
         public double CalcoloConsumoTotale()
+        {
+
+        }
     }
 }

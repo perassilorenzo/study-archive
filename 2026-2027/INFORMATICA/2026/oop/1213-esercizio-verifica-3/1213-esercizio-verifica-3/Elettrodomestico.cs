@@ -17,6 +17,11 @@ namespace _1213_esercizio_verifica_3
 
         }
 
+        public double ConsumoAttualeWatt()
+        {
+
+        }
+
         public string Nome => throw new NotImplementedException();
     }
 }

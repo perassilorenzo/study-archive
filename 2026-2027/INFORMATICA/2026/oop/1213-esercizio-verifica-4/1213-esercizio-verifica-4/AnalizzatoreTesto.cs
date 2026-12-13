@@ -26,6 +26,7 @@ namespace _1213_esercizio_verifica_4
         {
             List<string> emails = new List<string>();
             string pattern = @"[\w.-]+@[\w.-]+\.[a-zA-Z]{2,}";
+            
             Match m = Regex.Match(testoLibero, pattern);
             while (m.Success)
             {
@@ -37,8 +38,7 @@ namespace _1213_esercizio_verifica_4
 
         public static string OscuraNumeriCarta(string testo)
         {
-            Regex.Replace(testo, "^{4}-{4}-{4}-{4}$", "****-****-****-****");
-            return testo;
+            return Regex.Replace(testo, @"\d{16}", "****-****-****-****");
         }
     }
 }

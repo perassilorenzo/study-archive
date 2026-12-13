@@ -152,7 +152,19 @@ def build_topic(anno, materia, materia_slug, arg):
     return path, pdf.page_count
 
 
+def site_path(path):
+    """Percorso del PDF relativo alla cartella del sito (dispense/)."""
+    return os.path.relpath(path, os.path.join(ROOT, "dispense")).replace(
+        os.sep, "/")
+
+
+def existing_pages(path):
+    with pymupdf.open(path) as doc:
+        return doc.page_count
+
+
 def main():
+    data_only = "--data-only" in sys.argv
     os.makedirs(OUT, exist_ok=True)
     data = []
     total = 0
@@ -161,22 +173,32 @@ def main():
         materia = entry["materia"]
         materia_slug = entry["materia_slug"]
         argomenti = entry["argomenti"]
-        subj_path, subj_pages, _entries = build_subject(
-            anno, materia, materia_slug, argomenti)
+        subj_dir = os.path.join(OUT, slug_anno(anno), materia_slug)
+        subj_path = os.path.join(subj_dir, "%s-%s.pdf" %
+                                 (materia_slug, anno))
+        if data_only:
+            subj_pages = existing_pages(subj_path)
+        else:
+            subj_path, subj_pages, _entries = build_subject(
+                anno, materia, materia_slug, argomenti)
         total += 1
         topic_meta = []
         for arg in argomenti:
-            tpath, tpages = build_topic(anno, materia, materia_slug, arg)
+            tpath = os.path.join(subj_dir, "%s.pdf" % arg["slug"])
+            if data_only:
+                tpages = existing_pages(tpath)
+            else:
+                tpath, tpages = build_topic(anno, materia, materia_slug, arg)
             total += 1
             topic_meta.append({
                 "slug": arg["slug"],
                 "titolo": arg["titolo"],
                 "sintesi": arg["sintesi"],
                 "pagine": tpages,
-                "pdf": os.path.relpath(tpath, ROOT).replace(os.sep, "/"),
+                "pdf": site_path(tpath),
             })
-            print("  \u2192 %s (%d pag.)" % (os.path.relpath(tpath, ROOT),
-                                            tpages))
+            if not data_only:
+                print("  \u2192 %s (%d pag.)" % (site_path(tpath), tpages))
         data.append({
             "anno": anno,
             "materia": materia,
@@ -184,7 +206,7 @@ def main():
             "colore": catalogo.MATERIE[materia_slug]["colore"],
             "sigla": catalogo.MATERIE[materia_slug]["sigla"],
             "pagine": subj_pages,
-            "pdf": os.path.relpath(subj_path, ROOT).replace(os.sep, "/"),
+            "pdf": site_path(subj_path),
             "argomenti": topic_meta,
         })
         print("%s / %s \u2192 %d pagine" % (anno, materia, subj_pages))

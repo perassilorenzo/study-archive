@@ -6,7 +6,8 @@ using System.Threading.Tasks;
 
 namespace _1213_esercizio_verifica_2
 {
-    internal class Furgone
+    internal class Furgone : Veicolo()
     {
+
     }
 }

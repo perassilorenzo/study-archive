@@ -1025,14 +1025,14 @@ B(("table", (
         ["Classe di caratteri", "[abc]", "Uno tra a, b, c"],
         ["Classe negata", "[^abc]", "Un carattere diverso da a, b, c"],
         ["Intervallo", "[a-z]", "Una lettera minuscola"],
-        ["Scorciatoia", @"\d  \w  \s", "Cifra, carattere di parola, spazio"],
+        ["Scorciatoia", r"\d  \w  \s", "Cifra, carattere di parola, spazio"],
         ["Punto", ".", "Qualsiasi carattere tranne newline"],
         ["Ancora", "^  $", "Inizio e fine della stringa (o riga con Multiline)"],
         ["Alternanza", "x|y", "x oppure y"],
         ["Quantificatore", "*  +  ?  {n}", "Zero o più, uno o più, zero o uno, esattamente n"],
         ["Gruppo", "(abc)", "Raggruppa e cattura la sottostringa"],
         ["Gruppo non catturante", "(?:abc)", "Raggruppa senza catturare"],
-        ["Backreference", @"\1", "Ripete il contenuto del primo gruppo"],
+        ["Backreference", r"\1", "Ripete il contenuto del primo gruppo"],
     ],
     [0.24, 0.22, 0.54],
 )))
@@ -1074,14 +1074,14 @@ B(("h2", "Esempi di validazione"))
 B(("table", (
     [
         ["Caso", "Pattern (semplificato)"],
-        ["Email", @"^[\w\.-]+@[\w\.-]+\.\w{2,}$"],
-        ["Codice fiscale", @"^[A-Z]{6}\d{2}[A-EHLMPRST]\d{2}[A-Z]\d{3}[A-Z]$"],
-        ["Targa italiana", @"^[A-Z]{2}\d{3}[A-Z]{2}$"],
-        ["Data gg/mm/aaaa", @"^(0[1-9]|[12]\d|3[01])/(0[1-9]|1[0-2])/\d{4}$"],
-        ["Numero di telefono", @"^\+?\d{9,15}$"],
-        ["Password robusta", @"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$"],
-        ["URL http/https", @"^https?://[^\s]+$"],
-        ["Solo lettere e spazi", @"^[A-Za-zÀ-ù\s]+$"],
+        ["Email", r"^[\w\.-]+@[\w\.-]+\.\w{2,}$"],
+        ["Codice fiscale", r"^[A-Z]{6}\d{2}[A-EHLMPRST]\d{2}[A-Z]\d{3}[A-Z]$"],
+        ["Targa italiana", r"^[A-Z]{2}\d{3}[A-Z]{2}$"],
+        ["Data gg/mm/aaaa", r"^(0[1-9]|[12]\d|3[01])/(0[1-9]|1[0-2])/\d{4}$"],
+        ["Numero di telefono", r"^\+?\d{9,15}$"],
+        ["Password robusta", r"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$"],
+        ["URL http/https", r"^https?://[^\s]+$"],
+        ["Solo lettere e spazi", r"^[A-Za-zÀ-ù\s]+$"],
     ],
     [0.30, 0.70],
 )))
@@ -1301,7 +1301,7 @@ B(("sintesi",
    "I progetti del repository applicano gli argomenti a contesti diversi: biblioteca, zoo, "
    "gioco di ruolo, carte, abbigliamento, pagamenti, notifiche, plugin e domotica. Per "
    "ogni esempio sono indicati il modello e i concetti principali, con un estratto del "
-   "codice.")
+   "codice."))
 
 B(("h2", "Biblioteca: Materiale, Libro e Rivista"))
 B(("p",
@@ -1564,12 +1564,12 @@ B(("h1", "Appendice B - Riferimento rapido regex"))
 B(("table", (
     [
         ["Pattern", "Corrisponde a"],
-        [@"\d", "Una cifra (0-9)"],
-        [@"\D", "Un carattere diverso da una cifra"],
-        [@"\w", "Lettera, cifra o underscore"],
-        [@"\W", "Carattere diverso da \\w"],
-        [@"\s", "Spazio, tab, newline"],
-        [@"\S", "Carattere diverso da \\s"],
+        [r"\d", "Una cifra (0-9)"],
+        [r"\D", "Un carattere diverso da una cifra"],
+        [r"\w", "Lettera, cifra o underscore"],
+        [r"\W", "Carattere diverso da \\w"],
+        [r"\s", "Spazio, tab, newline"],
+        [r"\S", "Carattere diverso da \\s"],
         ["^", "Inizio stringa/riga"],
         ["$", "Fine stringa/riga"],
         ["*", "Zero o più ripetizioni"],
@@ -1582,7 +1582,7 @@ B(("table", (
         ["(...)", "Gruppo catturante"],
         ["(?:...)", "Gruppo non catturante"],
         ["(?<nome>...)", "Gruppo con nome"],
-        [@"\1", "Backreference al gruppo 1"],
+        [r"\1", "Backreference al gruppo 1"],
         ["x|y", "Alternanza"],
     ],
     [0.30, 0.70],

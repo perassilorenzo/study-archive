@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dispense — Study Archive</title>
+<meta name="description" content="Raccolta delle dispense per anno, materia e argomento: Informatica, Sistemi e Reti, TPSIT, Telecomunicazioni.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="index">
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../README.md">
+      <span class="brand-mark">SA</span>
+      <span class="brand-text">Study&nbsp;Archive<small>dispense</small></span>
+    </a>
+    <nav class="topnav">
+      <a href="#materie">Materie</a>
+      <a href="#argomenti">Argomenti</a>
+      <a class="ghost" href="https://github.com/perassilorenzo/study-archive" target="_blank" rel="noopener">Repository&nbsp;&#8599;</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <p class="eyebrow">Materiali di studio &middot; a.s. 2024&ndash;2027</p>
+    <h1>Dispense, ordinate per anno, materia e argomento.</h1>
+    <p class="lede">
+      Ogni argomento affrontato a lezione &egrave; raccolto in una dispensa:
+      sintesi, punti chiave, esempi di codice e riferimenti ai materiali del
+      repository. Scegli un anno e una materia, oppure cerca direttamente
+      l&rsquo;argomento che ti serve.
+    </p>
+    <div class="hero-actions">
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path></svg>
+        <input id="search" type="search" placeholder="Cerca un argomento&hellip;  ( / )" autocomplete="off" aria-label="Cerca un argomento">
+        <kbd>/</kbd>
+      </label>
+      <div class="stats" id="stats"></div>
+    </div>
+  </section>
+
+  <section class="wrap filters" aria-label="Filtri">
+    <div class="filter-group">
+      <span class="filter-label">Anno</span>
+      <div class="chips" id="filtro-anno"></div>
+    </div>
+    <div class="filter-group">
+      <span class="filter-label">Materia</span>
+      <div class="chips" id="filtro-materia"></div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="materie">
+    <div class="section-head">
+      <h2>Materie</h2>
+      <p id="conteggio-materie" class="muted"></p>
+    </div>
+    <div class="grid materie" id="lista-materie"></div>
+    <p class="empty" id="vuoto-materie" hidden>Nessuna materia per questi filtri.</p>
+  </section>
+
+  <section class="wrap section" id="argomenti">
+    <div class="section-head">
+      <h2>Argomenti</h2>
+      <p id="conteggio-argomenti" class="muted"></p>
+    </div>
+    <div class="topics" id="lista-argomenti"></div>
+    <p class="empty" id="vuoto-argomenti" hidden>Nessun argomento trovato. Prova con un&rsquo;altra parola chiave.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p><strong>Study Archive</strong> &mdash; appunti personali di Lorenzo Perassi.</p>
+    <p class="muted">Dispense generate dal catalogo del repository. PDF impaginati in A4 con indice e segnalibri.</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materia — Dispense · Study Archive</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="materia">
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">SA</span>
+      <span class="brand-text">Study&nbsp;Archive<small>dispense</small></span>
+    </a>
+    <nav class="topnav">
+      <a href="index.html">&larr; Tutte le materie</a>
+      <a class="ghost" href="https://github.com/perassilorenzo/study-archive" target="_blank" rel="noopener">Repository&nbsp;&#8599;</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <p class="crumbs" id="crumbs"></p>
+  <section class="materia-head" id="testata"></section>
+  <section class="combined" id="raccolta"></section>
+  <section class="section">
+    <div class="section-head">
+      <h2>Argomenti</h2>
+      <p class="muted" id="conteggio"></p>
+    </div>
+    <div class="topics" id="lista"></div>
+  </section>
+  <p class="empty" id="vuoto" hidden>Materia non trovata. <a href="index.html">Torna all&rsquo;indice</a>.</p>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p><strong>Study Archive</strong> &mdash; appunti personali di Lorenzo Perassi.</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

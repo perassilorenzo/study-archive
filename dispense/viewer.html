@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lettura — Dispense · Study Archive</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="viewer">
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">SA</span>
+      <span class="brand-text">Study&nbsp;Archive<small>dispense</small></span>
+    </a>
+    <nav class="topnav">
+      <a id="link-indietro" href="index.html">&larr; Indietro</a>
+      <a class="ghost" href="https://github.com/perassilorenzo/study-archive" target="_blank" rel="noopener">Repository&nbsp;&#8599;</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap viewer-main">
+  <div class="viewer-head">
+    <div>
+      <p class="crumbs" id="crumbs"></p>
+      <h1 id="titolo">Dispensa</h1>
+    </div>
+    <div class="viewer-actions">
+      <a class="btn ghost" id="apri" target="_blank" rel="noopener">Apri in nuova scheda</a>
+      <a class="btn primary" id="scarica" download>Scarica PDF</a>
+    </div>
+  </div>
+  <div class="pdf-shell">
+    <iframe id="pdf-frame" title="Anteprima PDF"></iframe>
+  </div>
+  <p class="muted small">Se l&rsquo;anteprima non viene mostrata dal browser, usa &laquo;Apri in nuova scheda&raquo; oppure scarica il file.</p>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p><strong>Study Archive</strong> &mdash; appunti personali di Lorenzo Perassi.</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

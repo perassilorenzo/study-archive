@@ -19,5 +19,10 @@ namespace _1213_esercizio_verifica_5
         {
             return assicurata ? base.CalcoloCosto() + 4.50 : base.CalcoloCosto();
         }
+
+        public override string SchedaRiepilogo()
+        {
+            return assicurata ? base.SchedaRiepilogo() + "assicurata" : base.SchedaRiepilogo() + "non assicurata";
+        }
     }
 }

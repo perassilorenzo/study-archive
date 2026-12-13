@@ -15,5 +15,15 @@ namespace _1213_esercizio_verifica_5
             string pattern = @"^[A-Z]{2}\-\d{6}-\w{2}$";
             return Regex.IsMatch(codice, pattern);
         }
+
+        public static bool ValidaCAP(string cap)
+        {
+            return Regex.IsMatch(cap, @"^\d{5}$");
+        }
+
+        public static List<string> EstraiCodiciDaReport(string testoReport)
+        {
+            List<string> trackingCodes = 
+        }
     }
 }

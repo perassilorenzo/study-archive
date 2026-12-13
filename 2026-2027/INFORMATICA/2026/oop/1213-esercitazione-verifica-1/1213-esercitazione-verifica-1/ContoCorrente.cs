@@ -17,15 +17,13 @@ namespace _1213_esercitazione_verifica_1
             this.saldo = saldo;
         }
 
-        public ContoCorrente()
+        public ContoCorrente() :this("Anonimo", 0)
         {
-            intestatario = "Anonimo";
-            saldo = 0;
         }
 
         public bool Deposita(double importo)
         {
-            if (importo < 0)
+            if (importo > 0)
             {
                 saldo += importo;
                 return true;
@@ -35,7 +33,7 @@ namespace _1213_esercitazione_verifica_1
 
         public bool Preleva(double importo)
         {
-            if (importo > 0 && importo < saldo)
+            if (importo > 0 && importo <= saldo)
             {
                 saldo -= importo;
                 return true;
@@ -43,9 +41,10 @@ namespace _1213_esercitazione_verifica_1
             return false;
         }
 
-        public void OttieniDati(out string iban, out string intestatario, out double saldo)
+        public void OttieniDati(out string intestatario, out double saldo)
         {
-            
+            intestatario = this.intestatario;
+            saldo = this.saldo;
         }
 
         public static void Trasferisci(ContoCorrente mittente, ContoCorrente destinatario, double importo)

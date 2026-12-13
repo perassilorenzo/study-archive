@@ -8,5 +8,11 @@ namespace _1213_esercizio_verifica_3
 {
     internal class CentralinaDomotica
     {
+        private List<IDispositivoSmart> dispositivi = new List<IDispositivoSmart>();
+        public void AggiungiDispositivo(IDispositivoSmart d)
+        {
+
+        }
+        public double CalcoloConsumoTotale()
     }
 }

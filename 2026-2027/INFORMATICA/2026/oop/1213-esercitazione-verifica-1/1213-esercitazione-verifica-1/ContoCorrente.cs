@@ -18,5 +18,22 @@ namespace _1213_esercitazione_verifica_1
             this.intestatario = intestatario;
             this.saldo = saldo;
         }
+
+        public ContoCorrente(string iban, string intestatario)
+        {
+            this.saldo = 0;
+        }
+
+        public ContoCorrente()
+        {
+            this.iban = "IT000";
+            this.intestatario = "Anonimo";
+            this.saldo = 0;
+        }
+
+        public Deposita(double importo)
+        {
+
+        }
     }
 }

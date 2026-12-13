@@ -24,7 +24,7 @@ namespace _1213_esercizio_verifica_3
 
         public double ConsumoAttualeWatt()
         {
-            throw new NotImplementedException();
+            return attivo ? 2.5 : 0;
         }
 
         public void Spegni()

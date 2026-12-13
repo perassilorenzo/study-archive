@@ -19,10 +19,10 @@ FONT_DIR = "/usr/share/fonts/truetype/dejavu"
 FONTS = {
     "serif": os.path.join(FONT_DIR, "DejaVuSerif.ttf"),
     "serifb": os.path.join(FONT_DIR, "DejaVuSerif-Bold.ttf"),
-    "serifi": os.path.join(FONT_DIR, "DejaVuSerif-Italic.ttf"),
+    "serifi": os.path.join(FONT_DIR, "DejaVuSerif.ttf"),  # italic non installato
     "sans": os.path.join(FONT_DIR, "DejaVuSans.ttf"),
     "sansb": os.path.join(FONT_DIR, "DejaVuSans-Bold.ttf"),
-    "sansi": os.path.join(FONT_DIR, "DejaVuSans-Oblique.ttf"),
+    "sansi": "/usr/share/fonts/truetype/ubuntu/Ubuntu-RI.ttf",
     "mono": os.path.join(FONT_DIR, "DejaVuSansMono.ttf"),
     "monob": os.path.join(FONT_DIR, "DejaVuSansMono-Bold.ttf"),
 }
@@ -142,7 +142,7 @@ class Doc:
         put(p, ML, 44, "Informatica  -  Classe Quarta", "sansb", 8.4, INK)
         put(p, ML, 56, "Study Archive  \u2014  appunti personali", "sans", 7.4, MUTED)
         put(p, ML, 68, "Dispense di Programmazione OOP in C#", "sansi", 7.4, MUTED)
-        label = "pag  %d" % self.index
+        label = "pag  %d" % (self.index + self.page_offset)
         put(p, PW - MR - tw("sansb", 8.4, label), 44, label, "sansb", 8.4, INK)
         shape = p.new_shape()
         shape.draw_line((ML, 78), (PW - MR, 78))
@@ -160,8 +160,7 @@ class Doc:
 
     # ------------------------------------------------------------- titoli
     def h1(self, title):
-        if self.page is not None:
-            self.new_page()
+        self.new_page()
         self.h1_no += 1
         self.h2_no = 0
         num = str(self.h1_no)
@@ -302,45 +301,63 @@ class Doc:
         cols = [usable * w for w in widths]
         x0 = ML
 
-        def row_height(cells):
+        def row_height(cells, header_row=False):
             hs = []
             for cell, cw in zip(cells, cols):
-                lines = wrap("sansb" if header else "sans", font_size, cell, cw - 10)
+                lines = wrap("sansb" if header_row else "sans", font_size, cell, cw - 10)
                 hs.append(len(lines))
             return max(hs) * 11.6 + 10
 
+        def fill_rect(rect, color):
+            shape = self.page.new_shape()
+            shape.draw_rect(rect)
+            shape.finish(fill=color, color=color)
+            shape.commit()
+
         def draw_row(cells, header_row=False, zebra=False):
-            h = row_height(cells)
-            self.ensure(h + 2)
+            h = row_height(cells, header_row)
             top = self.cursor
-            fill = TBL_HEAD if header_row else ((0.975, 0.979, 0.986) if zebra else None)
-            if fill:
-                shape = self.page.new_shape()
-                shape.draw_rect(pymupdf.Rect(x0, top, x0 + usable, top + h))
-                shape.finish(fill=fill, color=fill)
-                shape.commit()
+            if header_row:
+                fill_rect(pymupdf.Rect(x0, top, x0 + usable, top + h), TBL_HEAD)
+            elif zebra:
+                fill_rect(pymupdf.Rect(x0, top, x0 + usable, top + h),
+                          (0.975, 0.979, 0.986))
             x = x0
             for cell, cw in zip(cells, cols):
                 shape = self.page.new_shape()
                 shape.draw_rect(pymupdf.Rect(x, top, x + cw, top + h))
                 shape.finish(color=TBL_BORDER, width=0.5)
                 shape.commit()
-                lines = wrap("sansb" if header_row else "sans", font_size, cell, cw - 10)
+                lines = wrap("sansb" if header_row else "sans", font_size, cell,
+                             cw - 10)
                 y = top + 7 + font_size
                 for line in lines:
-                    put(self.page, x + 5, y,
-                        line, "sansb" if header_row else "sans", font_size,
-                        INK if header_row else INK)
+                    put(self.page, x + 5, y, line,
+                        "sansb" if header_row else "sans", font_size, INK)
                     y += 11.6
                 x += cw
             self.cursor += h
 
-        if header:
-            draw_row(rows[0], header_row=True)
-            body = rows[1:]
-        else:
-            body = rows
+        body = rows[1:] if header else rows
+        header_row = rows[0] if header else None
+        # stima dell'altezza totale per non spezzare le tabelle piccole
+        total = 0
+        if header_row is not None:
+            total += row_height(header_row, True)
+        total += sum(row_height(r) for r in body)
+        if total <= (BOTTOM - MT) and self.cursor + total > BOTTOM:
+            self.new_page()
+
+        if header_row is not None:
+            self.ensure(row_height(header_row, True) + 2)
+            draw_row(header_row, header_row=True)
+
         for i, row in enumerate(body):
+            h = row_height(row)
+            if self.cursor + h + 2 > BOTTOM:
+                self.new_page()
+                if header_row is not None:
+                    draw_row(header_row, header_row=True)
             draw_row(row, zebra=(i % 2 == 1))
         self.cursor += 8
 
@@ -371,7 +388,11 @@ def render_index(doc, entries, meta, offset):
 
     new()
     put(page, ML, 128, meta["title"], "sansb", 24, ACCENT)
-    put(page, ML, 154, meta["subtitle"], "sans", 11.5, MUTED)
+    sub_lines = wrap("sans", 11.5, meta["subtitle"], CW)
+    sy = 154
+    for line in sub_lines:
+        put(page, ML, sy, line, "sans", 11.5, MUTED)
+        sy += 15
     y = 200
     shape = page.new_shape()
     shape.draw_line((ML, y), (PW - MR, y))
@@ -419,8 +440,9 @@ def render_index(doc, entries, meta, offset):
         put(page, PW - MR - rw, page_y, right_txt, "serif", 9.2, INK)
         # link interno
         rect = pymupdf.Rect(ML, page_y - 10, PW - MR, page_y + 3)
-        page.insert_link({"kind": pymupdf.LINK_GOTO, "from": rect,
-                          "page": pno - 1, "to": pymupdf.Point(0, 0)})
+        if 0 < pno <= pdf.page_count:
+            page.insert_link({"kind": pymupdf.LINK_GOTO, "from": rect,
+                              "page": pno - 1, "to": pymupdf.Point(0, 0)})
         page_y += line_h
     return pdf, idx
 

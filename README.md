@@ -21,6 +21,13 @@ The repository is organized by school year and subject:
 
 Each subject folder contains lessons, exercises, projects and reference material (PDFs, slides, solution archives) named by date where possible.
 
+## Dispense
+`dispense/` contains study handouts for the technical subjects (Informatica, Sistemi e Reti, TPSIT, Telecomunicazioni), organised by school year and topic. Each topic has its own PDF (summary, key points, code examples, source material) and every subject/year also has a combined PDF with a clickable index.
+
+- `dispense/index.html` — browse by year, subject and topic, with search, open and download
+- `dispense/pdf/<year>/<subject>/` — generated PDFs
+- `dispense/generatore/` — catalog and layout engine (PyMuPDF) used to rebuild everything
+
 ## Conventions
 - Subject folders use Italian names reflecting the school subjects (`SISTEMI&RETI`, `TPSIT`, ...).
 - Some TPSIT projects are tracked as **git submodules**, each with its own repository.

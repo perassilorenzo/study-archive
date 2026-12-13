@@ -12,7 +12,7 @@ namespace _1213_esercizio_verifica_5
     {
         public static bool ValidaCodiceTracking(string codice)
         {
-            string pattern = @"^[A-Z]{2}\-\d{6}-\w{2}$";
+            string pattern = @"^[A-Z]{2}-\d{6}-\w{2}$";
             return Regex.IsMatch(codice, pattern);
         }
 
@@ -23,12 +23,22 @@ namespace _1213_esercizio_verifica_5
 
         public static List<string> EstraiCodiciDaReport(string testoReport)
         {
-            List<string> trackingCodes = Regex.Match(testoReport, @"[A-Z]{2}\-\d{6}-\w{2}");
+            List<string> trackingCodes = new List<string>();
+            string pattern = @"\b[A-Z]{2}-\d{6}-[A-Z0-9]{2}\b";
+
+            Match m = Regex.Match(testoReport, pattern);
+            while (m.Success)
+            {
+                trackingCodes.Add(m.Value);
+                m = m.NextMatch();
+            }
+
+            return trackingCodes;
         }
 
         public static string CensuraTelefoni(string noteConsegna)
         {
-            return Regex.Replace(noteConsegna, "\d{9,10}", "[NUMERO NASCOSTO]");
+            return Regex.Replace(noteConsegna, @"\b\d{9,10}\b", "[NUMERO NASCOSTO]");
         }
     }
 }

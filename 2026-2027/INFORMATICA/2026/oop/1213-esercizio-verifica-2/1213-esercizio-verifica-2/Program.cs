@@ -19,8 +19,12 @@ namespace _1213_esercizio_verifica_2
             int count = 0;
             foreach (Veicolo veicolo in veicoli)
                 if (veicolo is Furgone)
-                    count++;
+                {
+                    Furgone f = veicolo as Furgone;
+                    if (f.VerificaCarico(pesoDaTrasportare))
+                        count++;
+                }
             return count;
-        } 
+        }
     }
 }

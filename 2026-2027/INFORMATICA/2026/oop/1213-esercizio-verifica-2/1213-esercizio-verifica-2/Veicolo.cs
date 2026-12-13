@@ -18,7 +18,7 @@ namespace _1213_esercizio_verifica_2
 
         public double CalcolaCostoNoleggio(int giorni)
         {
-
+            return tariffaBaseGiornaliera * giorni;
         }
     }
 }

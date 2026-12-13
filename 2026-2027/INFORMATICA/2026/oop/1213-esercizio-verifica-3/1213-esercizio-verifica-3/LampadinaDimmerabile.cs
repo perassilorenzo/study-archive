@@ -6,7 +6,8 @@ using System.Threading.Tasks;
 
 namespace _1213_esercizio_verifica_3
 {
-    internal class LampadinaDimmerabile
+    internal class LampadinaDimmerabile : Elettrodomestico
     {
+
     }
 }

@@ -15,5 +15,9 @@ namespace _1213_esercizio_verifica_5
             this.destinatario = destinatario;
         }
 
+        public override double CalcoloCosto()
+        {
+            return assicurata ? base.CalcoloCosto() + 4.50 : base.CalcoloCosto();
+        }
     }
 }

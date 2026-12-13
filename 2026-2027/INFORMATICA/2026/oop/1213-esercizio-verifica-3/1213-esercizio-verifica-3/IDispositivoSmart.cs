@@ -9,18 +9,8 @@ namespace _1213_esercizio_verifica_3
     internal interface IDispositivoSmart
     {
         string Nome { get; }
-        public void Accendi()
-        {
-
-        }
-        public void Spegni()
-        {
-
-        }
-
-        public virtual double ConsumoAttualeWatt()
-        {
-
-        }
+        void Accendi();
+        void Spegni();
+        double ConsumoAttualeWatt();
     }
 }

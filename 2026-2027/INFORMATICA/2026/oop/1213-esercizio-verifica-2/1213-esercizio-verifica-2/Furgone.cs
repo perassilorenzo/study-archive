@@ -17,8 +17,14 @@ namespace _1213_esercizio_verifica_2
 
         public double CalcoloCostoNoleggio(int giorni)
         {
-            if (capacitaCaricoKg > 1000)
+            if (VerificaCarico)
                 tariffaBaseGiornaliera += 15;
+        }
+
+        public bool VerificaCarico(int pesoMerce)
+        {
+            if (capacitaCaricoKg < 1000)
+                return true;
         }
     }
 }

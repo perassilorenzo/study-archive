@@ -8,11 +8,18 @@ namespace _1213_esercizio_verifica_3
 {
     internal class SensoreAllarme : IDispositivoSmart
     {
-        public string Nome => throw new NotImplementedException();
+        private string nome;
+        private bool attivo;
+        public SensoreAllarme(string nome)
+        {
+            this.nome = nome;
+            this.attivo = false;
+        }
+        public string Nome => nome;
 
         public void Accendi()
         {
-            throw new NotImplementedException();
+            attivo = true;
         }
 
         public double ConsumoAttualeWatt()
@@ -22,7 +29,7 @@ namespace _1213_esercizio_verifica_3
 
         public void Spegni()
         {
-            throw new NotImplementedException();
+            attivo = false;
         }
     }
 }

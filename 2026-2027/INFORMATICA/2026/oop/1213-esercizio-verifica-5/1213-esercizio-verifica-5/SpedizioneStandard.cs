@@ -6,7 +6,14 @@ using System.Threading.Tasks;
 
 namespace _1213_esercizio_verifica_5
 {
-    internal class SpedizioneStandard
+    internal class SpedizioneStandard : Spedizione
     {
+        private bool assicurata;
+        public SpedizioneStandard(string codice, string destinatario) : base(codice, destinatario)
+        {
+            this.codiceTracking = codice;
+            this.destinatario = destinatario;
+        }
+
     }
 }

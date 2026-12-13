@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -38,6 +39,11 @@ namespace _1213_esercizio_verifica_5
         public virtual double CalcoloCosto()
         {
             return 5.0 + (pesoKg * 1.5);
+        }
+
+        public virtual string SchedaRiepilogo()
+        {
+            return $"{codiceTracking};{destinatario};{pesoKg};{statoAttuale};{CalcoloCosto()}";
         }
     }
 }

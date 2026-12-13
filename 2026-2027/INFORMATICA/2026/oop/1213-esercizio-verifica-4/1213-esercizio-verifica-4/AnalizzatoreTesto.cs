@@ -13,7 +13,7 @@ namespace _1213_esercizio_verifica_4
         public static bool ValidaCodiceProdotto(string codice)
         {
             string pattern = "^[A-Z]{3}-[0-9]{4}-[A-Z]$";
-            return Regex.IsMatch(pattern, codice);
+            return Regex.IsMatch(codice, pattern);
         }
 
         public static bool ValidaIndirizzoIP(string ip)
@@ -31,7 +31,8 @@ namespace _1213_esercizio_verifica_4
 
         public static string OscuraNumeriCarta(string testo)
         {
-
+            Regex.Replace(testo, "^{4}-{4}-{4}-{4}$", "****-****-****-****");
+            return testo;
         }
     }
 }

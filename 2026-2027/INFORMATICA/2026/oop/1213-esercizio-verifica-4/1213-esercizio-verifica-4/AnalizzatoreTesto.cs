@@ -29,6 +29,9 @@ namespace _1213_esercizio_verifica_4
             return emails;
         }
 
+        public static string OscuraNumeriCarta(string testo)
+        {
 
+        }
     }
 }

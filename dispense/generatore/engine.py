@@ -509,9 +509,10 @@ def build_document(blocks, meta, header, doc_label, with_index=True):
         T = render_index(toc_pdf, doc.entries, meta, T2, header, doc_label)
     final.insert_pdf(toc_pdf, start_at=0)
 
+    # doc.entries contiene gia' i numeri assoluti di pagina (offset indice T)
     entries = []
     for lvl, num, title, pno in doc.entries:
-        entries.append((lvl, num, title, pno + T))
+        entries.append((lvl, num, title, pno))
     final.set_toc([[e[0], "%s  %s" % (e[1], e[2]), e[3]] for e in entries])
     final.set_metadata({
         "title": meta["title"],

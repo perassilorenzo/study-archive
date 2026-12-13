@@ -23,17 +23,14 @@ namespace _1213_esercitazione_verifica_1
             saldo = 0;
         }
 
-        public ContoCorrente()
-        {
-            this.iban = "IT000";
-            this.intestatario = "Anonimo";
-            this.saldo = 0;
-        }
-
-        public void Deposita(double importo)
+        public bool Deposita(double importo)
         {
             if (importo < 0)
+            {
                 saldo += importo;
+                return true;
+            }
+            return false;
         }
 
         public bool Preleva(double importo)
@@ -46,15 +43,15 @@ namespace _1213_esercitazione_verifica_1
             return false;
         }
 
-        public void GetDati(out string iban, out string intestatario, out double saldo)
+        public void OttieniDati(out string iban, out string intestatario, out double saldo)
         {
             
         }
 
-        public void Trasferisci(ContoCorrente destinazione, double importo)
+        public static void Trasferisci(ContoCorrente mittente, ContoCorrente destinatario, double importo)
         {
-            saldo -= importo;
-            destinazione.saldo += importo;
+            mittente.saldo -= importo;
+            destinatario.saldo += importo;
         }
     }
 }

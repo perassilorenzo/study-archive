@@ -10,6 +10,7 @@ namespace _1213_esercizio_verifica_2
     {
         static void Main(string[] args)
         {
+            List<Veicolo> veicoli = new List<Veicolo>();
         }
     }
 }

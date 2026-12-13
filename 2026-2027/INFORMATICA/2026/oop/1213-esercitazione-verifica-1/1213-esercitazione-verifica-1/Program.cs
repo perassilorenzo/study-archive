@@ -18,7 +18,9 @@ namespace _1213_esercitazione_verifica_1
 
             ContoCorrente.Trasferisci(c1, c2, 50);
 
-            
+            c1.OttieniDati(out string nome1, out double saldo1);
+            Console.WriteLine($"{nome1}: {saldo1}€");
+
         }
     }
 }

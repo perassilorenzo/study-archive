@@ -49,8 +49,8 @@ namespace _1213_esercitazione_verifica_1
 
         public static void Trasferisci(ContoCorrente mittente, ContoCorrente destinatario, double importo)
         {
-            mittente.saldo -= importo;
-            destinatario.saldo += importo;
+            if (mittente.Preleva(importo))
+                destinatario.Deposita(importo);
         }
     }
 }

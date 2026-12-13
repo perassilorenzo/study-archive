@@ -46,5 +46,16 @@ namespace _1213_esercitazione_verifica_1
             }
             return false;
         }
+
+        public void GetDati(out string iban, out string intestatario, out double saldo)
+        {
+            
+        }
+
+        public void Trasferisci(ContoCorrente destinazione, double importo)
+        {
+            saldo -= importo;
+            destinazione.saldo += importo;
+        }
     }
 }

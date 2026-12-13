@@ -8,20 +8,19 @@ namespace _1213_esercitazione_verifica_1
 {
     internal class ContoCorrente
     {
-        private string iban;
         private string intestatario;
         private double saldo;
 
-        private ContoCorrente(string iban, string intestatario, double saldo)
+        public ContoCorrente(string intestatario, double saldo)
         {
-            this.iban = iban;
             this.intestatario = intestatario;
             this.saldo = saldo;
         }
 
-        public ContoCorrente(string iban, string intestatario)
+        public ContoCorrente()
         {
-            this.saldo = 0;
+            intestatario = "Anonimo";
+            saldo = 0;
         }
 
         public ContoCorrente()

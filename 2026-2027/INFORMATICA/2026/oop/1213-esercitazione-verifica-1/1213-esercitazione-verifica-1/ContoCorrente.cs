@@ -31,9 +31,20 @@ namespace _1213_esercitazione_verifica_1
             this.saldo = 0;
         }
 
-        public Deposita(double importo)
+        public void Deposita(double importo)
         {
+            if (importo < 0)
+                saldo += importo;
+        }
 
+        public bool Preleva(double importo)
+        {
+            if (importo > 0 && importo < saldo)
+            {
+                saldo -= importo;
+                return true;
+            }
+            return false;
         }
     }
 }
